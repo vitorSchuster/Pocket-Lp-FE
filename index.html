@@ -1,40 +1,420 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.cdnfonts.com/css/instrument-sans" rel="stylesheet">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+    <link
+      href="https://fonts.cdnfonts.com/css/instrument-sans"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="assets/imagem_foda_vitrola_disco_amarelo.png"
+    />
     <title>Pocket-LP</title>
-</head>
+  </head>
 
-<body>
-
+  <body>
     <main class="tela_principal">
-        <!--layout fixo esses 3-->
-        <aside class="sidebar">
-            <div class="logo"><img src="../assets/imagem_foda_vitrola_disco_amarelo.png"></div>
-            <section class="opcoes">
-                <div class="sb_perfil"><img src="../assets\perfil-de-usuario.png"></div>
-                 <div class="sb_perfil"><img src="../assets\adicionar-a-playlist.png"></div>
-                  <div class="sb_perfil"><img src="../assets\local-na-rede-internet.png "></div>
-                  <div class="sb_perfil"><img src="../assets\pagamento-com-cartao-de-credito.png"></div>
-                 <div class="sb_perfil"><img src="../assets\apoio-suporte.png"></div>
-                  <div class="sb_perfil"><img src="../assets\engrenagem.png"></div>
-            </section>
-        </aside>
-        <nav class="barra_nav"><input type="text" placeholder="Buscar"></nav>
-        
-        <!--player <-- bota a div do player aqui pois ficara fixo na tela-->
+      <!--layout fixo esses 3-->
+      <aside class="sidebar">
+        <div class="logo">
+          <img
+            src="assets/imagem_foda_vitrola_disco_amarelo.png"
+            alt="Pocket-LP"
+          />
+        </div>
+        <section class="opcoes">
+          <div class="sb_perfil">
+            <img src="assets/perfil-de-usuario.png" alt="Perfil" />
+          </div>
+          <div class="sb_perfil">
+            <img src="assets/adicionar-a-playlist.png" alt="Nova playlist" />
+          </div>
+          <div class="sb_perfil">
+            <img src="assets/local-na-rede-internet.png" alt="Explorar" />
+          </div>
+          <div class="sb_perfil">
+            <img
+              src="assets/pagamento-com-cartao-de-credito.png"
+              alt="Planos"
+            />
+          </div>
+          <div class="sb_perfil">
+            <img src="assets/apoio-suporte.png" alt="Suporte" />
+          </div>
+          <div class="sb_perfil">
+            <img src="assets/engrenagem.png" alt="Configurações" />
+          </div>
+        </section>
+      </aside>
+      <nav class="barra_nav"><input type="text" placeholder="Buscar" /></nav>
 
-        <!--layout movel-->
-        <section class="corpo"></section>
+      <section class="lineContent">
+        <div class="lineTxt">Para Você</div>
+        <div id="left_button"></div>
+        <section class="bands_carousel">
+          <div class="band_display">
+            <img
+              class="band_img"
+              src="assets/forU/2013082209546.jpg"
+              alt="Destaque"
+            />
+            <div class="band_overlay">
+              <p class="band_name">O Rappa</p>
+            </div>
+          </div>
+          <div class="band_display">
+            <img
+              class="band_img"
+              src="assets/forU/IMG_1560-1.jpg"
+              alt="Destaque"
+            />
+            <div class="band_overlay">
+              <p class="band_name">Kid Cudi</p>
+            </div>
+          </div>
+          <div class="band_display">
+            <img
+              class="band_img"
+              src="assets/forU/System-of-a-DownDivulgacao.jpg"
+              alt="Destaque"
+            />
+            <div class="band_overlay">
+              <p class="band_name">System of a Down</p>
+            </div>
+          </div>
+          <div class="band_display">
+            <img
+              class="band_img"
+              src="assets/forU/Trammell-Kanye-West-Madison-Square-Garden (1).webp"
+              alt="Destaque"
+            />
+            <div class="band_overlay">
+              <p class="band_name">Kanye West</p>
+            </div>
+          </div>
+          <div class="band_display">
+            <img
+              class="band_img"
+              src="assets/forU/guns-n-roses-_1_-1.jpg"
+              alt="Destaque"
+            />
+            <div class="band_overlay">
+              <p class="band_name">Guns N' Roses</p>
+            </div>
+          </div>
+          <div class="band_display">
+            <img class="band_img" src="assets/forU/images.jpg" alt="Destaque" />
+            <div class="band_overlay">
+              <p class="band_name">Charlie Brown Jr.</p>
+            </div>
+          </div>
+        </section>
+        <div id="right_button"></div>
+      </section>
+
+      <section class="lineContent">
+        <div class="lineTxt">Artistas</div>
+        <div id="left_button"></div>
+        <section class="bands_carousel">
+          <div class="artist_display">
+            <img
+              class="artist_photo"
+              src="assets/artists_and_musics/Kanye_West_at_the_2009_Tribeca_Film_Festival_(crop_2).jpg"
+              alt="Kanye West"
+            />
+            <p class="card_title">Kanye West</p>
+            <p class="card_sub">Artista</p>
+          </div>
+          <div class="artist_display">
+            <img
+              class="artist_photo"
+              src="assets/artists_and_musics/Stevie_Wonder_1973.JPG"
+              alt="Stevie Wonder"
+            />
+            <p class="card_title">Stevie Wonder</p>
+            <p class="card_sub">Artista</p>
+          </div>
+          <div class="artist_display">
+            <img
+              class="artist_photo"
+              src="assets/artists_and_musics/Serj-Tankian-1_140cbd6f-3bcb-4246-91b4-99944b53e7c5_1600x.webp"
+              alt="Serj Tankian"
+            />
+            <p class="card_title">Serj Tankian</p>
+            <p class="card_sub">Artista</p>
+          </div>
+          <!-- TODO: trocar "Nome do artista" pelo nome certo destas 3 fotos -->
+          <div class="artist_display">
+            <img
+              class="artist_photo"
+              src="assets/artists_and_musics/a4e10b79a642e9891383448cbf37d7266a6883d6.jpg"
+              alt="Nome do artista"
+            />
+            <p class="card_title">Nirvana</p>
+            <p class="card_sub">Banda</p>
+          </div>
+          <div class="artist_display">
+            <img
+              class="artist_photo"
+              src="assets/artists_and_musics/images.jpg"
+              alt="Nome do artista"
+            />
+            <p class="card_title">Charlie Brown JR</p>
+            <p class="card_sub">Banda</p>
+          </div>
+          <div class="artist_display">
+            <img
+              class="artist_photo"
+              src="assets/artists_and_musics/ab6761610000e5eb1db35bc9c01d2b1c151e44ce.jpg"
+              alt="Nome do artista"
+            />
+            <p class="card_title">Foo Fighters</p>
+            <p class="card_sub">Banda</p>
+          </div>
+        </section>
+        <div id="right_button"></div>
+      </section>
+
+      <section class="lineContent">
+        <div class="lineTxt">Albuns</div>
+        <div id="left_button"></div>
+        <section class="bands_carousel">
+          <div
+            class="album_display"
+            data-music="Musics/Kanye West - Good Morning.mp3"
+            data-title="Good Morning"
+          >
+            <div class="album_cover">
+              <img
+                src="assets/artists_and_musics/0x1900-000000-80-0-0.jpg"
+                alt="Capa do álbum Graduation"
+              />
+              <label class="play_album">
+                <input type="checkbox" class="play_toggle" />
+              </label>
+            </div>
+            <p class="card_title">Graduation</p>
+            <p class="card_sub">Kanye West</p>
+          </div>
+          <div
+            class="album_display"
+            data-music="Musics/System Of A Down - Chop Suey! (Official HD Video).mp3"
+            data-title="Chop Suey!"
+          >
+            <div class="album_cover">
+              <img
+                src="assets/artists_and_musics/220px-SystemofaDownToxicityalbumcover.jpg"
+                alt="Capa do álbum Toxicity"
+              />
+              <label class="play_album">
+                <input type="checkbox" class="play_toggle" />
+              </label>
+            </div>
+            <p class="card_title">Toxicity</p>
+            <p class="card_sub">System of a Down</p>
+          </div>
+          <div
+            class="album_display"
+            data-music="Musics/Charlie Brown Jr. - Como Tudo Deve Ser (Acústico MTV) [Remasterizado 4K].mp3"
+            data-title="Como Tudo Deve Ser"
+          >
+            <div class="album_cover">
+              <img
+                src="assets/artists_and_musics/0x1900-000000-80-0-0 (1).jpg"
+                alt="Capa do álbum Acústico"
+              />
+              <label class="play_album">
+                <input type="checkbox" class="play_toggle" />
+              </label>
+            </div>
+            <p class="card_title">Acústico</p>
+            <p class="card_sub">Charlie Brown Jr.</p>
+          </div>
+          <div
+            class="album_display"
+            data-music="Musics/KanYe West -Black Skinhead - Yeezus [Explicit Version].mp3"
+            data-title="Black Skinhead"
+          >
+            <div class="album_cover">
+              <img
+                src="assets/artists_and_musics/ab67616d0000b2731dacfbc31cc873d132958af9.jpg"
+                alt="Capa do álbum Yeezus"
+              />
+              <label class="play_album">
+                <input type="checkbox" class="play_toggle" />
+              </label>
+            </div>
+            <p class="card_title">Yeezus</p>
+            <p class="card_sub">Kanye West</p>
+          </div>
+          <div
+            class="album_display"
+            data-music="Musics/Slipknot - Vermilion Pt. 2 [OFFICIAL VIDEO] [HD].mp3"
+            data-title="Vermilion Pt. 2"
+          >
+            <div class="album_cover">
+              <img
+                src="assets/artists_and_musics/Capa-Slipknot-Slipknot.webp"
+                alt="Capa do álbum Slipknot"
+              />
+              <label class="play_album">
+                <input type="checkbox" class="play_toggle" />
+              </label>
+            </div>
+            <p class="card_title">Slipknot</p>
+            <p class="card_sub">Slipknot</p>
+          </div>
+          <div
+            class="album_display"
+            data-music="Musics/The Real Slim Shady.mp3"
+            data-title="The Real Slim Shady"
+          >
+            <div class="album_cover">
+              <img
+                src="assets/artists_and_musics/5855348.webp"
+                alt="Capa do álbum The Marshall Mathers LP 2"
+              />
+              <label class="play_album">
+                <input type="checkbox" class="play_toggle" />
+              </label>
+            </div>
+            <p class="card_title">The Marshall Mathers LP 2</p>
+            <p class="card_sub">Eminem</p>
+          </div>
+        </section>
+        <div id="right_button"></div>
+      </section>
+
+      <section class="lineContent">
+        <div class="lineTxt">Playlists</div>
+        <div id="left_button"></div>
+        <section class="bands_carousel">
+          <div class="playlist_display">
+            <img
+              class="playlist_img"
+              src="assets/playlists/0x1900-000000-80-0-0.jpg"
+              alt="Capa da playlist"
+            />
+            <label class="play_playlist">
+              <input type="checkbox" class="play_toggle_playlist" />
+            </label>
+          </div>
+          <div class="playlist_display">
+            <img
+              class="playlist_img"
+              src="assets/playlists/ab67706c0000da84753fb22f38f6288469b07384.jpg"
+              alt="Capa da playlist"
+            />
+            <label class="play_playlist">
+              <input type="checkbox" class="play_toggle_playlist" />
+            </label>
+          </div>
+          <div class="playlist_display">
+            <img
+              class="playlist_img"
+              src="assets/playlists/images (1).jpg"
+              alt="Capa da playlist"
+            />
+            <label class="play_playlist">
+              <input type="checkbox" class="play_toggle_playlist" />
+            </label>
+          </div>
+          <div class="playlist_display">
+            <img
+              class="playlist_img"
+              src="assets/playlists/images (2).jpg"
+              alt="Capa da playlist"
+            />
+            <label class="play_playlist">
+              <input type="checkbox" class="play_toggle_playlist" />
+            </label>
+          </div>
+          <div class="playlist_display">
+            <img
+              class="playlist_img"
+              src="assets/playlists/images.jpg"
+              alt="Capa da playlist"
+            />
+            <label class="play_playlist">
+              <input type="checkbox" class="play_toggle_playlist" />
+            </label>
+          </div>
+          <div class="playlist_display">
+            <img
+              class="playlist_img"
+              src="assets/playlists/whats-the-hardest-kanye-picture-of-all-time-v0-4ppmlgrgcdjc1.webp"
+              alt="Capa da playlist"
+            />
+            <label class="play_playlist">
+              <input type="checkbox" class="play_toggle" />
+            </label>
+          </div>
+        </section>
+        <div id="right_button"></div>
+      </section>
+
+      <section class="playlists"></section>
+
+      <!--player <-- bota a div do player aqui pois ficara fixo na tela-->
+      <!-- tocador de áudio (invisível), controlado pelo script.js -->
+      <audio id="audio"></audio>
+      <div class="player">
+        <div class="player_left">
+          <div class="player_actions">
+            <label id="like_track" class="player_icon">
+              <input type="checkbox" class="like_toggle" />
+              <img
+                class="like_off"
+                src="assets/contorno-em-forma-de-coracao.png"
+                alt="Curtir"
+              />
+              <img
+                class="like_on"
+                src="assets/coracao-preenchido.svg"
+                alt="Curtido"
+              />
+            </label>
+            <div id="add_to_playlist" class="player_icon">
+              <img src="assets/mais.png" alt="Adicionar à playlist" />
+            </div>
+            <div id="share" class="player_icon">
+              <img src="assets/compartilhar.png" alt="Compartilhar" />
+            </div>
+          </div>
+          <label id="volume">
+            <input type="checkbox" class="volume_toggle" />
+            <img class="volume_on" src="assets/volume-white-icon.png" alt="Volume" />
+            <img class="volume_off" src="assets/volume-off.png" alt="Sem som" />
+          </label>
+        </div>
+
+        <!-- controles -->
+        <div class="player_center">
+          <div id="go_back"></div>
+          <label id="play">
+            <input type="checkbox" class="play_toggle" />
+          </label>
+          <div id="go_foward"></div>
+        </div>
+
+        <!-- informações da música -->
+        <div class="player_right">
+          <div class="music_info">
+            <p id="music_title">Nome da música</p>
+            <p id="music_artist">Nome do artista</p>
+          </div>
+          <div id="music_cover"></div>
+        </div>
+      </div>
+      <!--layout movel-->
+      <section class="corpo"></section>
     </main>
-    
-    <nav><h1>teste</h1></nav>
 
-    
     <!--<div class="pai-de-todos">
      <section class="sidebar">
 
@@ -52,7 +432,5 @@
         </div>
     </div>
    </div> -->
-
-</body>
-
+  </body>
 </html>
