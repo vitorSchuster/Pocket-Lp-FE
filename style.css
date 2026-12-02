@@ -115,8 +115,13 @@ body {
   height: 30px;
   object-fit: contain;
 }
+.tela_principal aside .logo {
+  cursor: pointer;
+}
 .tela_principal aside .logo img {
+  display: block;
   width: 64px;
+  transition: transform 0.8s ease-in-out; /* duração da girada */
 }
 
 /* ===== PLAYER ===== */
@@ -135,6 +140,13 @@ body {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
+  /* escondido por padrão: fica abaixo da tela até um álbum ser escolhido */
+  transform: translateY(100%);
+  transition: transform 0.4s ease;
+}
+/* o script.js coloca essa classe quando um álbum é clicado */
+.tela_principal .player.player_visible {
+  transform: translateY(0);
 }
 
 /* --- esquerda --- */
@@ -166,11 +178,47 @@ body {
   height: 18px;
   object-fit: contain;
 }
+/* --- curtir: alterna entre contorno e coração preenchido --- */
+.player .like_toggle,
+.player #like_track .like_on {
+  display: none; /* checkbox escondido; coração cheio só aparece curtido */
+}
+.player #like_track {
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+.player #like_track:has(.like_toggle:checked) {
+  background-color: var(--gold-dim); /* amarelo mais escuro quando curtido */
+  transform: scale(1.08);
+}
+.player #like_track:has(.like_toggle:checked) .like_off {
+  display: none;
+}
+.player #like_track:has(.like_toggle:checked) .like_on {
+  display: block;
+}
+
 .player #volume img {
   width: 24px;
   height: 24px;
   object-fit: contain;
   cursor: pointer;
+}
+/* --- volume: alterna entre com som e mudo (mesmo esquema do curtir) --- */
+.player #volume {
+  display: flex;
+  width: fit-content;
+}
+.player .volume_toggle,
+.player #volume .volume_off {
+  display: none;
+}
+.player #volume:has(.volume_toggle:checked) .volume_on {
+  display: none;
+}
+.player #volume:has(.volume_toggle:checked) .volume_off {
+  display: block;
 }
 
 /* --- centro --- */
@@ -200,6 +248,16 @@ body {
   border-left: 16px solid #000;
   border-top: 10px solid transparent;
   border-bottom: 10px solid transparent;
+}
+/* pause (duas barras) quando o checkbox está marcado */
+.player #play:has(.play_toggle:checked)::before {
+  width: 5px;
+  height: 20px;
+  margin-left: 0;
+  border-top: none;
+  border-bottom: none;
+  border-left: 6px solid #000;
+  border-right: 6px solid #000;
 }
 /* voltar / avançar: dois triângulos amarelos lado a lado */
 .player #go_back,
@@ -263,10 +321,14 @@ body {
   border-radius: 10px;
   border: 1px solid var(--line);
   background: linear-gradient(135deg, var(--gold-dim), var(--field));
+  /* quando o script.js coloca a capa do álbum como fundo */
+  background-size: cover;
+  background-position: center;
 }
 
 /* título + carrossel */
 .tela_principal .lineContent {
+  position: relative; /* referência para as setas (agora fora do carrossel) */
   padding: 8px 32px;
 }
 .tela_principal .lineContent .lineTxt {
@@ -279,7 +341,7 @@ body {
 .tela_principal .bands_carousel {
   position: relative;
   display: flex;
-  justify-content: center;
+  justify-content: safe center;
   gap: 16px;
   overflow: hidden;
 }
@@ -298,6 +360,42 @@ body {
       transparent 55%
     ),
     linear-gradient(135deg, var(--field), var(--surface));
+  overflow: hidden; /* a imagem respeita o arredondamento */
+}
+.tela_principal .bands_carousel .band_img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  opacity: 0.85;
+}
+/* camada escura com o nome, aparece no hover */
+.tela_principal .bands_carousel .band_overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end; /* nome no canto inferior */
+  padding: 20px;
+  box-sizing: border-box;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.35));
+  opacity: 0;
+  transition: opacity 0.3s;
+  cursor: pointer;
+}
+.tela_principal .bands_carousel .band_display:hover .band_overlay {
+  opacity: 1;
+}
+.tela_principal .bands_carousel .band_name {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  transform: translateY(8px); /* sobe um pouco ao aparecer */
+  transition: transform 0.3s;
+}
+.tela_principal .bands_carousel .band_display:hover .band_name {
+  transform: translateY(0);
 }
 
 /* (artistas e álbuns) */
@@ -367,7 +465,7 @@ body {
   color: var(--muted);
 }
 
-/* playlists: quadrado (ainda sem imagem) */
+/* playlists: capa quadrada */
 .tela_principal .bands_carousel .playlist_display {
   position: relative;
   width: 180px;
@@ -376,13 +474,22 @@ body {
   border-radius: 10px;
   border: 1px solid var(--line);
   background: linear-gradient(135deg, var(--field), var(--surface));
+  overflow: hidden;
+}
+.tela_principal .bands_carousel .playlist_img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* ===== SETAS DO CARROSSEL ===== */
-.tela_principal .bands_carousel #left_button,
-.tela_principal .bands_carousel #right_button {
+.tela_principal .lineContent #left_button,
+.tela_principal .lineContent #right_button {
   position: absolute;
-  top: 50%;
+  top: calc(
+    50% + 26px
+  ); /* desconta o título, centralizando na altura dos cards */
   transform: translateY(-50%);
   z-index: 2; /* acima dos botões de play */
   width: 44px;
@@ -396,31 +503,31 @@ body {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
   cursor: pointer;
 }
-.tela_principal .bands_carousel #left_button {
-  left: 8px;
+.tela_principal .lineContent #left_button {
+  left: 40px; /* 32px de padding da seção + 8px */
 }
-.tela_principal .bands_carousel #right_button {
-  right: 8px;
+.tela_principal .lineContent #right_button {
+  right: 40px;
 }
-.tela_principal .bands_carousel #left_button:hover,
-.tela_principal .bands_carousel #right_button:hover {
+.tela_principal .lineContent #left_button:hover,
+.tela_principal .lineContent #right_button:hover {
   background-color: var(--field);
   border-color: var(--gold);
 }
 /* desenho da seta (um "L" girado) */
-.tela_principal .bands_carousel #left_button::before,
-.tela_principal .bands_carousel #right_button::before {
+.tela_principal .lineContent #left_button::before,
+.tela_principal .lineContent #right_button::before {
   content: "";
   width: 10px;
   height: 10px;
   border-left: 2px solid var(--gold);
   border-bottom: 2px solid var(--gold);
 }
-.tela_principal .bands_carousel #left_button::before {
+.tela_principal .lineContent #left_button::before {
   transform: rotate(45deg);
   margin-left: 4px;
 }
-.tela_principal .bands_carousel #right_button::before {
+.tela_principal .lineContent #right_button::before {
   transform: rotate(-135deg);
   margin-right: 4px;
 }
@@ -461,9 +568,13 @@ body {
   display: none;
 }
 
+.play_toggle_playlist {
+  display: none;
+}
+
 /* ===== MOSTRAR / ESCONDER NO HOVER ===== */
-.tela_principal .bands_carousel #left_button,
-.tela_principal .bands_carousel #right_button,
+.tela_principal .lineContent #left_button,
+.tela_principal .lineContent #right_button,
 .tela_principal .bands_carousel .play_album,
 .tela_principal .bands_carousel .play_playlist {
   opacity: 0;
@@ -483,8 +594,8 @@ body {
     background-color 0.2s;
 }
 
-.tela_principal .bands_carousel:hover #left_button,
-.tela_principal .bands_carousel:hover #right_button {
+.tela_principal .lineContent:hover #left_button,
+.tela_principal .lineContent:hover #right_button {
   opacity: 1;
   pointer-events: auto;
 }
@@ -522,4 +633,302 @@ body {
 
 .tela_principal .playlists {
   min-height: 200px;
+}
+
+.tela_principal aside .logo.logoMoved img {
+  transform: rotate(360deg);
+}
+
+/* ------------------------------------------------------------ */
+/* ===================== RESPONSIVIDADE ======================= */
+/* ------------------------------------------------------------ */
+/* tudo daqui para baixo só vale em telas menores.              */
+/* tablet: até 1024px  |  celular: até 768px                    */
+
+/* ---------------------- TABLET (≤ 1024px) ---------------------- */
+@media (max-width: 1024px) {
+  /* sidebar mais estreita: 160px -> 96px */
+  .tela_principal {
+    margin-left: 96px;
+  }
+  .tela_principal aside {
+    width: 96px;
+  }
+  .tela_principal nav {
+    left: 96px;
+    width: calc(100% - 96px);
+  }
+  .tela_principal nav input {
+    width: 60%;
+  }
+  .tela_principal .player {
+    left: 96px;
+    padding: 0 16px;
+  }
+
+  /* ícones da sidebar menores */
+  .tela_principal aside .logo img {
+    width: 52px;
+  }
+  .tela_principal aside .opcoes div {
+    width: 48px;
+    height: 48px;
+  }
+  .tela_principal aside .opcoes div img {
+    width: 26px;
+    height: 26px;
+  }
+
+  /* seções e cards */
+  .tela_principal .lineContent {
+    padding: 8px 24px;
+  }
+  .tela_principal .lineContent #left_button {
+    left: 32px;
+  }
+  .tela_principal .lineContent #right_button {
+    right: 32px;
+  }
+  .tela_principal .bands_carousel .band_display {
+    width: 340px;
+    height: 180px;
+  }
+
+  /* capa do player menor */
+  .player #music_cover {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+/* ---------------------- CELULAR (≤ 768px) ---------------------- */
+@media (max-width: 768px) {
+  /* --- estrutura: sem sidebar lateral, espaço para barra de baixo + player --- */
+  .tela_principal {
+    margin-left: 0;
+    padding-top: 64px;
+    padding-bottom: 160px; /* barra de baixo (64) + player (64) + respiro */
+  }
+
+  /* --- busca: ocupa a largura toda --- */
+  .tela_principal nav {
+    left: 0;
+    width: 100%;
+    padding: 0 16px;
+    box-sizing: border-box;
+  }
+  .tela_principal nav input {
+    width: 100%;
+    max-width: none;
+  }
+
+  /* --- sidebar vira a barra de navegação de baixo --- */
+  .tela_principal aside {
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: 64px;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    gap: 0;
+    padding: 0 8px;
+    border-right: none;
+    border-top: 1px solid var(--line);
+    z-index: 11; /* fica por cima do player quando ele está escondido */
+  }
+  .tela_principal aside .opcoes {
+    display: contents; /* os ícones viram itens da própria barra */
+  }
+  .tela_principal aside .opcoes div {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+  .tela_principal aside .opcoes div:hover {
+    transform: none;
+  }
+  .tela_principal aside .opcoes div img {
+    width: 22px;
+    height: 22px;
+  }
+  .tela_principal aside .logo img {
+    width: 40px;
+  }
+
+  /* --- player: barra compacta flutuando acima da navegação --- */
+  .tela_principal .player {
+    left: 8px;
+    right: 8px;
+    bottom: 72px;
+    height: 64px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transform: translateY(calc(100% + 80px)); /* escondido abaixo da tela */
+  }
+  .tela_principal .player.player_visible {
+    transform: translateY(0);
+  }
+  /* os grupos "somem" para os itens poderem ser reordenados */
+  .player .player_left,
+  .player .player_actions,
+  .player .player_right {
+    display: contents;
+  }
+  /* ordem: capa | nome | controles | curtir */
+  .player #music_cover {
+    order: 1;
+    width: 46px;
+    height: 46px;
+    border-radius: 8px;
+  }
+  .player .music_info {
+    order: 2;
+    flex: 1;
+    text-align: left;
+  }
+  .player .player_center {
+    order: 3;
+    gap: 12px;
+  }
+  .player #like_track {
+    order: 4;
+    width: 32px;
+    height: 32px;
+  }
+  /* sem espaço no celular: ficam só no desktop */
+  .player #add_to_playlist,
+  .player #share,
+  .player #volume {
+    display: none;
+  }
+  .player #music_title {
+    font-size: 14px;
+  }
+  .player #music_artist {
+    margin-top: 2px;
+    font-size: 12px;
+  }
+  /* controles menores */
+  .player #play {
+    width: 38px;
+    height: 38px;
+  }
+  .player #play::before {
+    margin-left: 3px;
+    border-left-width: 12px;
+    border-top-width: 8px;
+    border-bottom-width: 8px;
+  }
+  .player #play:has(.play_toggle:checked)::before {
+    width: 4px;
+    height: 14px;
+    margin-left: 0;
+    border-left-width: 4px;
+    border-right-width: 4px;
+  }
+  .player #go_back::before,
+  .player #go_back::after {
+    border-right-width: 10px;
+    border-top-width: 7px;
+    border-bottom-width: 7px;
+  }
+  .player #go_foward::before,
+  .player #go_foward::after {
+    border-left-width: 10px;
+    border-top-width: 7px;
+    border-bottom-width: 7px;
+  }
+
+  /* --- seções --- */
+  .tela_principal .lineContent {
+    padding: 6px 16px;
+  }
+  .tela_principal .lineContent .lineTxt {
+    padding: 4px 0 10px;
+    font-size: 20px;
+  }
+
+  /* sem mouse no celular: setas somem e o carrossel rola com o dedo */
+  .tela_principal .lineContent #left_button,
+  .tela_principal .lineContent #right_button {
+    display: none;
+  }
+  .tela_principal .bands_carousel {
+    justify-content: flex-start;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory; /* para certinho em cada card */
+    scrollbar-width: none; /* esconde a barra de rolagem (Firefox) */
+  }
+  .tela_principal .bands_carousel::-webkit-scrollbar {
+    display: none; /* esconde a barra de rolagem (Chrome/Safari) */
+  }
+  .tela_principal .bands_carousel > * {
+    scroll-snap-align: start;
+  }
+
+  /* Para Você: um banner por vez, nome sempre visível */
+  .tela_principal .bands_carousel .band_display {
+    flex: 0 0 100%;
+    height: 180px;
+  }
+  .tela_principal .bands_carousel .band_overlay {
+    opacity: 1;
+    padding: 14px;
+  }
+  .tela_principal .bands_carousel .band_name {
+    font-size: 20px;
+    transform: none;
+  }
+
+  /* artistas e álbuns: menores e sem o fundo do card */
+  .tela_principal .bands_carousel .artist_display,
+  .tela_principal .bands_carousel .album_display {
+    padding: 0;
+    background-color: transparent;
+  }
+  .tela_principal .bands_carousel .artist_display:hover,
+  .tela_principal .bands_carousel .album_display:hover {
+    background-color: transparent;
+  }
+  .tela_principal .bands_carousel .artist_display {
+    width: 104px;
+  }
+  .tela_principal .bands_carousel .artist_photo {
+    width: 104px;
+    height: 104px;
+    margin-bottom: 8px;
+  }
+  .tela_principal .bands_carousel .album_display {
+    width: 132px;
+  }
+  .tela_principal .bands_carousel .album_cover {
+    width: 132px;
+    height: 132px;
+    margin-bottom: 8px;
+  }
+  .tela_principal .bands_carousel .playlist_display {
+    width: 132px;
+    height: 132px;
+  }
+  .tela_principal .card_title {
+    font-size: 13px;
+  }
+  .tela_principal .card_sub {
+    font-size: 11px;
+  }
+
+  /* play dos cards menor */
+  .tela_principal .bands_carousel .play_album,
+  .tela_principal .bands_carousel .play_playlist {
+    width: 38px;
+    height: 38px;
+    right: 8px;
+    bottom: 8px;
+  }
 }

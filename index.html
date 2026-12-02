@@ -9,6 +9,11 @@
       href="https://fonts.cdnfonts.com/css/instrument-sans"
       rel="stylesheet"
     />
+    <link
+      rel="icon"
+      type="image/png"
+      href="assets/imagem_foda_vitrola_disco_amarelo.png"
+    />
     <title>Pocket-LP</title>
   </head>
 
@@ -50,22 +55,72 @@
 
       <section class="lineContent">
         <div class="lineTxt">Para Você</div>
+        <div id="left_button"></div>
         <section class="bands_carousel">
-          <div id="left_button"></div>
-          <div class="band_display"></div>
-          <div class="band_display"></div>
-          <div class="band_display"></div>
-          <div class="band_display"></div>
-          <div class="band_display"></div>
-          <div class="band_display"></div>
-          <div id="right_button"></div>
+          <div class="band_display">
+            <img
+              class="band_img"
+              src="assets/forU/2013082209546.jpg"
+              alt="Destaque"
+            />
+            <div class="band_overlay">
+              <p class="band_name">O Rappa</p>
+            </div>
+          </div>
+          <div class="band_display">
+            <img
+              class="band_img"
+              src="assets/forU/IMG_1560-1.jpg"
+              alt="Destaque"
+            />
+            <div class="band_overlay">
+              <p class="band_name">Kid Cudi</p>
+            </div>
+          </div>
+          <div class="band_display">
+            <img
+              class="band_img"
+              src="assets/forU/System-of-a-DownDivulgacao.jpg"
+              alt="Destaque"
+            />
+            <div class="band_overlay">
+              <p class="band_name">System of a Down</p>
+            </div>
+          </div>
+          <div class="band_display">
+            <img
+              class="band_img"
+              src="assets/forU/Trammell-Kanye-West-Madison-Square-Garden (1).webp"
+              alt="Destaque"
+            />
+            <div class="band_overlay">
+              <p class="band_name">Kanye West</p>
+            </div>
+          </div>
+          <div class="band_display">
+            <img
+              class="band_img"
+              src="assets/forU/guns-n-roses-_1_-1.jpg"
+              alt="Destaque"
+            />
+            <div class="band_overlay">
+              <p class="band_name">Guns N' Roses</p>
+            </div>
+          </div>
+          <div class="band_display">
+            <img class="band_img" src="assets/forU/images.jpg" alt="Destaque" />
+            <div class="band_overlay">
+              <p class="band_name">Charlie Brown Jr.</p>
+            </div>
+          </div>
         </section>
+        <div id="right_button"></div>
       </section>
 
       <section class="lineContent">
         <div class="lineTxt">Artistas</div>
+        <div id="left_button"></div>
         <section class="bands_carousel">
-          <div id="left_button"></div>
           <div class="artist_display">
             <img
               class="artist_photo"
@@ -121,15 +176,19 @@
             <p class="card_title">Foo Fighters</p>
             <p class="card_sub">Banda</p>
           </div>
-          <div id="right_button"></div>
         </section>
+        <div id="right_button"></div>
       </section>
 
       <section class="lineContent">
         <div class="lineTxt">Albuns</div>
+        <div id="left_button"></div>
         <section class="bands_carousel">
-          <div id="left_button"></div>
-          <div class="album_display">
+          <div
+            class="album_display"
+            data-music="Musics/Kanye West - Good Morning.mp3"
+            data-title="Good Morning"
+          >
             <div class="album_cover">
               <img
                 src="assets/artists_and_musics/0x1900-000000-80-0-0.jpg"
@@ -142,7 +201,11 @@
             <p class="card_title">Graduation</p>
             <p class="card_sub">Kanye West</p>
           </div>
-          <div class="album_display">
+          <div
+            class="album_display"
+            data-music="Musics/System Of A Down - Chop Suey! (Official HD Video).mp3"
+            data-title="Chop Suey!"
+          >
             <div class="album_cover">
               <img
                 src="assets/artists_and_musics/220px-SystemofaDownToxicityalbumcover.jpg"
@@ -155,7 +218,11 @@
             <p class="card_title">Toxicity</p>
             <p class="card_sub">System of a Down</p>
           </div>
-          <div class="album_display">
+          <div
+            class="album_display"
+            data-music="Musics/Charlie Brown Jr. - Como Tudo Deve Ser (Acústico MTV) [Remasterizado 4K].mp3"
+            data-title="Como Tudo Deve Ser"
+          >
             <div class="album_cover">
               <img
                 src="assets/artists_and_musics/0x1900-000000-80-0-0 (1).jpg"
@@ -168,7 +235,11 @@
             <p class="card_title">Acústico</p>
             <p class="card_sub">Charlie Brown Jr.</p>
           </div>
-          <div class="album_display">
+          <div
+            class="album_display"
+            data-music="Musics/KanYe West -Black Skinhead - Yeezus [Explicit Version].mp3"
+            data-title="Black Skinhead"
+          >
             <div class="album_cover">
               <img
                 src="assets/artists_and_musics/ab67616d0000b2731dacfbc31cc873d132958af9.jpg"
@@ -181,7 +252,11 @@
             <p class="card_title">Yeezus</p>
             <p class="card_sub">Kanye West</p>
           </div>
-          <div class="album_display">
+          <div
+            class="album_display"
+            data-music="Musics/Slipknot - Vermilion Pt. 2 [OFFICIAL VIDEO] [HD].mp3"
+            data-title="Vermilion Pt. 2"
+          >
             <div class="album_cover">
               <img
                 src="assets/artists_and_musics/Capa-Slipknot-Slipknot.webp"
@@ -194,7 +269,11 @@
             <p class="card_title">Slipknot</p>
             <p class="card_sub">Slipknot</p>
           </div>
-          <div class="album_display">
+          <div
+            class="album_display"
+            data-music="Musics/The Real Slim Shady.mp3"
+            data-title="The Real Slim Shady"
+          >
             <div class="album_cover">
               <img
                 src="assets/artists_and_musics/5855348.webp"
@@ -207,57 +286,99 @@
             <p class="card_title">The Marshall Mathers LP 2</p>
             <p class="card_sub">Eminem</p>
           </div>
-          <div id="right_button"></div>
         </section>
+        <div id="right_button"></div>
       </section>
 
       <section class="lineContent">
         <div class="lineTxt">Playlists</div>
+        <div id="left_button"></div>
         <section class="bands_carousel">
-          <div id="left_button"></div>
           <div class="playlist_display">
+            <img
+              class="playlist_img"
+              src="assets/playlists/0x1900-000000-80-0-0.jpg"
+              alt="Capa da playlist"
+            />
+            <label class="play_playlist">
+              <input type="checkbox" class="play_toggle_playlist" />
+            </label>
+          </div>
+          <div class="playlist_display">
+            <img
+              class="playlist_img"
+              src="assets/playlists/ab67706c0000da84753fb22f38f6288469b07384.jpg"
+              alt="Capa da playlist"
+            />
+            <label class="play_playlist">
+              <input type="checkbox" class="play_toggle_playlist" />
+            </label>
+          </div>
+          <div class="playlist_display">
+            <img
+              class="playlist_img"
+              src="assets/playlists/images (1).jpg"
+              alt="Capa da playlist"
+            />
+            <label class="play_playlist">
+              <input type="checkbox" class="play_toggle_playlist" />
+            </label>
+          </div>
+          <div class="playlist_display">
+            <img
+              class="playlist_img"
+              src="assets/playlists/images (2).jpg"
+              alt="Capa da playlist"
+            />
+            <label class="play_playlist">
+              <input type="checkbox" class="play_toggle_playlist" />
+            </label>
+          </div>
+          <div class="playlist_display">
+            <img
+              class="playlist_img"
+              src="assets/playlists/images.jpg"
+              alt="Capa da playlist"
+            />
+            <label class="play_playlist">
+              <input type="checkbox" class="play_toggle_playlist" />
+            </label>
+          </div>
+          <div class="playlist_display">
+            <img
+              class="playlist_img"
+              src="assets/playlists/whats-the-hardest-kanye-picture-of-all-time-v0-4ppmlgrgcdjc1.webp"
+              alt="Capa da playlist"
+            />
             <label class="play_playlist">
               <input type="checkbox" class="play_toggle" />
             </label>
           </div>
-          <div class="playlist_display">
-            <label class="play_playlist">
-              <input type="checkbox" class="play_toggle" />
-            </label>
-          </div>
-          <div class="playlist_display">
-            <label class="play_playlist">
-              <input type="checkbox" class="play_toggle" />
-            </label>
-          </div>
-          <div class="playlist_display">
-            <label class="play_playlist">
-              <input type="checkbox" class="play_toggle" />
-            </label>
-          </div>
-          <div class="playlist_display">
-            <label class="play_playlist">
-              <input type="checkbox" class="play_toggle" />
-            </label>
-          </div>
-          <div class="playlist_display">
-            <label class="play_playlist">
-              <input type="checkbox" class="play_toggle" />
-            </label>
-          </div>
-          <div id="right_button"></div>
         </section>
+        <div id="right_button"></div>
       </section>
 
       <section class="playlists"></section>
 
       <!--player <-- bota a div do player aqui pois ficara fixo na tela-->
+      <!-- tocador de áudio (invisível), controlado pelo script.js -->
+      <audio id="audio"></audio>
       <div class="player">
         <div class="player_left">
           <div class="player_actions">
-            <div id="like_track" class="player_icon">
-              <img src="assets/contorno-em-forma-de-coracao.png" alt="Curtir" />
-            </div>
+            <label id="like_track" class="player_icon">
+              <input type="checkbox" class="like_toggle" />
+              <img
+                class="like_off"
+                src="assets/contorno-em-forma-de-coracao.png"
+                alt="Curtir"
+              />
+              <img
+                class="like_on"
+                src="assets/coracao-preenchido.svg"
+                alt="Curtido"
+              />
+            </label>
             <div id="add_to_playlist" class="player_icon">
               <img src="assets/mais.png" alt="Adicionar à playlist" />
             </div>
@@ -265,15 +386,19 @@
               <img src="assets/compartilhar.png" alt="Compartilhar" />
             </div>
           </div>
-          <div id="volume">
-            <img src="assets/volume-white-icon.png" alt="Volume" />
-          </div>
+          <label id="volume">
+            <input type="checkbox" class="volume_toggle" />
+            <img class="volume_on" src="assets/volume-white-icon.png" alt="Volume" />
+            <img class="volume_off" src="assets/volume-off.png" alt="Sem som" />
+          </label>
         </div>
 
         <!-- controles -->
         <div class="player_center">
           <div id="go_back"></div>
-          <div id="play"></div>
+          <label id="play">
+            <input type="checkbox" class="play_toggle" />
+          </label>
           <div id="go_foward"></div>
         </div>
 
