@@ -1,0 +1,142 @@
+/* ===== PALETA (mesma das outras telas) ===== */
+:root {
+  --bg: #000000;
+  --surface: #160d21;
+  --field: #2a1a3d;
+  --line: #3a2752;
+  --gold: #ffcc00;
+  --gold-hover: #ffd93a;
+  --gold-dim: #c9a300;
+  --text: #f3eefa;
+  --muted: #9b8db3;
+  --radius: 14px;
+}
+
+/* ===== BASE ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 40px 24px 64px;
+  /* degradê da home: preto no topo, roxo no meio, preto no fim */
+  background: linear-gradient(180deg, #000000 0%, #1a0030 30%, #2e0058 55%, #12001f 80%, #000000 100%) no-repeat;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* ===== PARTE DE CIMA: aviso + botão "+" ===== */
+.playlists {
+  min-height: 45vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+}
+.playlists h1 { margin: 0; font-size: 2rem; }
+.playlists p { margin: 0; color: var(--muted); }
+
+.criar {
+  width: 112px;
+  height: 112px;
+  margin-top: 12px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 24px;
+  background: var(--gold);
+  color: #000;
+  cursor: pointer;
+  transition: background .15s, transform .15s;
+}
+.criar:hover { background: var(--gold-hover); transform: scale(1.05); }
+.criar svg {
+  width: 64px;
+  height: 64px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* ===== PARTE DE BAIXO: amigos e conexões ===== */
+.amigos {
+  padding: 22px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.amigos h2 { margin: 0; font-size: 1.1rem; color: var(--gold); }
+.amigos .sub { margin: 4px 0 0; color: var(--muted); }
+
+/* lista com barra de rolagem */
+.lista {
+  max-height: 380px;
+  margin-top: 16px;
+  padding-right: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-dim) var(--field);
+}
+.lista::-webkit-scrollbar { width: 8px; }
+.lista::-webkit-scrollbar-track { background: var(--field); border-radius: 999px; }
+.lista::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 999px; }
+
+/* cada amigo: [Seguir] [foto] [nome] */
+.amigo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.amigo img {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.nome { font-weight: 600; }
+
+.seguir {
+  min-width: 90px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--gold);
+  color: #000;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s;
+}
+.seguir:hover { background: var(--gold-hover); }
+
+/* ===== LINK DE VOLTAR ===== */
+.voltar {
+  align-self: center;
+  color: var(--muted);
+  text-decoration: none;
+}
+.voltar:hover { color: var(--gold); text-decoration: underline; }
