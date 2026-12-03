@@ -140,3 +140,24 @@ main {
   text-decoration: none;
 }
 .voltar:hover { color: var(--gold); text-decoration: underline; }
+
+
+/* ----------------------------------------------------------------- */
+/* RESPONSIVIDADE */
+/* ----------------------------------------------------------------- */
+
+@media (max-width: 768px) {
+  body { padding: 24px 16px 40px; }
+  main { gap: 28px; }
+
+  .playlists { min-height: 35vh; }
+  .playlists h1 { font-size: 1.5rem; }
+  .criar { width: 88px; height: 88px; border-radius: 20px; }
+  .criar svg { width: 48px; height: 48px; }
+
+  .amigos { padding: 18px 14px; }
+  .lista { max-height: 50vh; }
+  .amigo { gap: 10px; padding: 8px 10px; }
+  .seguir { min-width: 0; padding: 7px 12px; font-size: .9rem; }
+  .nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}

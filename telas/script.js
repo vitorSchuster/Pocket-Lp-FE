@@ -85,7 +85,6 @@ function playAlbum(i) {
 }
 
 albums.forEach((card, i) => {
-  // botão de play do card
   card.querySelector(".play_toggle").addEventListener("change", (e) => {
     if (e.target.checked) {
       if (i === current) {
@@ -123,7 +122,7 @@ backButton.addEventListener("click", () => {
   playAlbum((current - 1 + albums.length) % albums.length);
 });
 
-// sempre que o áudio começa ou para, os botões se ajustam sozinhos
+// sempre que o áudio começa ou para
 audio.addEventListener("play", updateButtons);
 audio.addEventListener("pause", updateButtons);
 
@@ -132,7 +131,7 @@ audio.addEventListener("ended", () => {
   playAlbum((current + 1) % albums.length);
 });
 
-// volume: marcado = mudo
+// volume mutado
 volumeToggle.addEventListener("change", () => {
   audio.muted = volumeToggle.checked;
 });

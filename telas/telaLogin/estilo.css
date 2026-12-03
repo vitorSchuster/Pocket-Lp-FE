@@ -1,0 +1,135 @@
+:root {
+  --bg: #000000;
+  --surface: #160d21;
+  --field: #2a1a3d;
+  --line: #3a2752;
+  --gold: #ffcc00;
+  --gold-hover: #ffd93a;
+  --text: #f3eefa;
+  --muted: #9b8db3;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 40px 24px 64px;
+  background: linear-gradient(180deg, #000000 0%, #1a0030 30%, #2e0058 55%, #12001f 80%, #000000 100%) no-repeat;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+form {
+  max-width: 400px;
+  margin: 24px auto;
+  padding: 28px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+h1 {
+  text-align: center;
+  color: var(--gold);
+}
+
+label {
+  display: block;
+  margin: 16px 0 6px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+input {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--field);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  transition: border-color .15s;
+}
+
+input::placeholder { color: var(--muted); }
+
+input:focus { border-color: var(--gold); outline: none; }
+
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px 18px;
+  background: var(--gold);
+  color: #000;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+button:hover { background: var(--gold-hover); }
+
+.botao-social {
+  margin-top: 10px;
+  background: var(--field);
+  color: var(--gold);
+  border: 1px solid var(--line);
+  font-weight: 600;
+}
+.botao-social:hover {
+  background: var(--field);
+  border-color: var(--gold);
+}
+
+#mostrar-senha {
+  width: auto;
+  margin-top: 8px;
+  padding: 4px 0;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: .9rem;
+}
+#mostrar-senha:hover { background: transparent; color: var(--gold); }
+
+.divisor {
+  text-align: center;
+  margin: 24px 0 8px;
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+#mensagem { text-align: center; margin-top: 16px; }
+.erro { color: #ff8a80; }
+.sucesso { color: #6ee7a8; }
+
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.logo {
+  display: block;
+  margin: 0 auto;
+  width: 140px;
+}
+
+
+/* ----------------------------------------------------------------- */
+/* RESPONSIVIDADE */
+/* ----------------------------------------------------------------- */
+
+@media (max-width: 768px) {
+  body { padding: 24px 16px 40px; }
+  .logo { width: 110px; }
+  h1 { font-size: 1.6rem; margin: 8px 0; }
+  form { margin: 16px auto; padding: 22px 18px; }
+}
+
+@media (max-width: 380px) {
+  form { padding: 18px 14px; }
+  h1 { font-size: 1.4rem; }
+}

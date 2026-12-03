@@ -221,3 +221,24 @@ progress::-moz-progress-bar { background: var(--gold); }
   text-decoration: none;
 }
 .acoes a:hover { color: var(--gold); text-decoration: underline; }
+
+/* ----------------------------------------------------------------- */
+/* RESPONSIVIDADE */
+/* ----------------------------------------------------------------- */
+
+@media (max-width: 768px) {
+  body { padding: 24px 16px 40px; }
+  form > section { padding: 18px 16px; }
+
+  /* texto em cima, controle embaixo quando não couber na mesma linha */
+  .perfil, .config, .audio { grid-template-columns: 1fr; gap: 12px; }
+  .perfil > div { flex-wrap: wrap; word-break: break-word; }
+  .opcao { flex-wrap: wrap; }
+
+  select { min-width: 0; width: 100%; }
+  .opcao select, .opcao input[type="range"] { width: 100%; }
+  .opcao button { width: 100%; }
+  progress { width: 100%; }
+
+  .banda { grid-template-columns: 1fr; gap: 6px; }
+}

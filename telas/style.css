@@ -1,5 +1,5 @@
 /* ===== PALETA ===== */
-:root{
+:root {
   --bg: #000000; /* fundo da página */
   --surface: #160d21; /* fundo dos blocos */
   --field: #2a1a3d; /* campos, selects e botões secundários */
@@ -11,13 +11,21 @@
   --muted: #9b8db3;
   --radius: 14px;
 }
-body{
-    padding: 0;
-    margin: 0;
-    height: 200vh;
-    width: 100%;
-    /*background-color: black;*/
-    background: linear-gradient(180deg, #000000 0%, #1a0030 30%, #2e0058 55%, #12001f 80%, #000000 100%) no-repeat;
+body {
+  padding: 0;
+  margin: 0;
+  height: 200vh;
+  width: 100%;
+  /*background-color: black;*/
+  background: linear-gradient(
+      180deg,
+      #000000 0%,
+      #1a0030 30%,
+      #2e0058 55%,
+      #12001f 80%,
+      #000000 100%
+    )
+    no-repeat;
 }
 
 body {
@@ -650,7 +658,6 @@ body {
 /* ------------------------------------------------------------ */
 /* ===================== RESPONSIVIDADE ======================= */
 /* ------------------------------------------------------------ */
-/* tudo daqui para baixo só vale em telas menores.              */
 /* tablet: até 1024px  |  celular: até 768px                    */
 
 /* ---------------------- TABLET (≤ 1024px) ---------------------- */

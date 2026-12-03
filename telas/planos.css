@@ -192,3 +192,37 @@ main {
   text-decoration: none;
 }
 .voltar:hover { color: var(--gold); text-decoration: underline; }
+
+/* ----------------------------------------------------------------- */
+/* RESPONSIVIDADE */
+/* ----------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .planos { gap: 16px; }
+  .plano { padding: 24px 18px; }
+  .preco { font-size: 1.9rem; }
+}
+
+@media (max-width: 768px) {
+  body { padding: 32px 16px 40px; }
+  main { gap: 40px; }
+  .topo h1 { font-size: 1.75rem; }
+
+  /* cards um embaixo do outro */
+  .planos {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .plano:hover { transform: none; }
+
+  .apoie h2 { font-size: 1.6rem; }
+
+  /* quadradinhos do código menores para caber na tela */
+  .codigo { gap: 8px; }
+  .codigo .hash,
+  .codigo input,
+  .codigo button { width: 44px; height: 44px; }
+  .codigo input { font-size: 1.2rem; }
+}
