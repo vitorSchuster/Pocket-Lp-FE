@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Planos</title>
-    <link rel="stylesheet" href="estilo-planos.css">
+    <link rel="stylesheet" href="planos.css">
 </head>
 <body>
 <main>
@@ -20,7 +20,7 @@
         <article class="plano">
             <h2>Solo</h2>
             <p class="pessoas">1 pessoa</p>
-            <p class="preco">R$ 00,00 <span>/ mês</span></p>
+            <p class="preco">R$ 15,00 <span>/ mês</span></p>
             <ul>
                 <li>Sem anúncios</li>
                 <li>1 conta</li>
@@ -32,7 +32,7 @@
         <article class="plano">
             <h2>Duo</h2>
             <p class="pessoas">2 pessoas</p>
-            <p class="preco">R$ 00,00 <span>/ mês</span></p>
+            <p class="preco">R$ 23,50 <span>/ mês</span></p>
             <ul>
                 <li>Sem anúncios</li>
                 <li>2 contas</li>
@@ -44,7 +44,7 @@
         <article class="plano">
             <h2>Family</h2>
             <p class="pessoas">4 pessoas</p>
-            <p class="preco">R$ 00,00 <span>/ mês</span></p>
+            <p class="preco">R$ 59,60 <span>/ mês</span></p>
             <ul>
                 <li>Sem anúncios</li>
                 <li>4 contas</li>
@@ -76,5 +76,17 @@
     </section>
 
 </main>
+
+<script>
+    // Por enquanto, os 4 botões da tela (3 planos + enviar código) só mostram um aviso de erro
+    const botoes = document.querySelectorAll('.plano .botao, .codigo button');
+
+    botoes.forEach(function (botao) {
+        botao.addEventListener('click', function (evento) {
+            evento.preventDefault(); // impede de ir para /pagamento.html ou de enviar o formulário
+            alert('Ops! Houve um erro. Tente novamente mais tarde.');
+        });
+    });
+</script>
 </body>
 </html>
