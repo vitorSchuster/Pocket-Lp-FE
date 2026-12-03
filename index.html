@@ -1,39 +1,56 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
-  <meta charset="UTF-8">
-  <title>Entrar</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="telas/telaLogin/estilo.css">
-  <link rel="icon" type="image/png" href="../../assets/imagem_foda_vitrola_disco_amarelo.png">
+    <meta charset="UTF-8">
+    <title>Entrar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="./telas/telaLogin/estilo.css">
+    <link rel="icon" type="image/png" href="./assets/imagem_foda_vitrola_disco_amarelo.png">
 </head>
 
-<body> 
-    
-  <img src="/assets/vitrola-amarela.svg" alt="Logo da empresa" class="logo">
+<body>
 
-  <h1>Entrar na conta</h1>
+    <img src="./assets/vitrola-amarela.svg"
+         alt="Logo da empresa"
+         class="logo">
 
-  <form id="form-login" novalidate>
-    <label for="email">E-mail</label>
-    <input type="email" id="email" placeholder="voce@exemplo.com">
+    <h1>Entrar na conta</h1>
 
-    <label for="senha">Senha</label>
-    <input type="password" id="senha">
-    <button type="button" id="mostrar-senha">Mostrar senha</button>
+    <form id="form-login" novalidate>
 
-    <button type="submit"><a href="../telas/home.html">Acessar</a></button>
-    <p id="mensagem"></p>
+        <label for="email">E-mail</label>
+        <input type="email" id="email" placeholder="voce@exemplo.com">
 
-    <p class="divisor">ou entre com</p>
+        <label for="senha">Senha</label>
+        <input type="password" id="senha">
 
-    <button type="button" class="botao-social" id="login-google">Continuar com Google</button>
-    <button type="button" class="botao-social" id="login-telefone">Continuar com telefone</button>
+        <button type="button" id="mostrar-senha">
+            Mostrar senha
+        </button>
 
-  </form>
+        <button type="button"
+                onclick="window.location.href='./telas/home.html'">
+            Acessar
+        </button>
 
-  <script src="script.js"></script>
+        <p id="mensagem"></p>
+
+        <p class="divisor">ou entre com</p>
+
+        <button type="button" class="botao-social" id="login-google">
+            Continuar com Google
+        </button>
+
+        <button type="button" class="botao-social" id="login-telefone">
+            Continuar com telefone
+        </button>
+
+    </form>
+
+    <script src="./script.js"></script>
+
 </body>
-
 </html>
